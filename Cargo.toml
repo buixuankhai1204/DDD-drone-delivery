@@ -5,6 +5,10 @@ members = [
     "crates/shipping-application",
     "crates/shipping-infrastructure",
     "crates/shipping-api",
+    "crates/fleet-domain",
+    "crates/fleet-application",
+    "crates/fleet-infrastructure",
+    "crates/fleet-api",
 ]
 
 [workspace.package]
@@ -17,6 +21,9 @@ publish = false
 shipping-domain = { path = "crates/shipping-domain" }
 shipping-application = { path = "crates/shipping-application" }
 shipping-infrastructure = { path = "crates/shipping-infrastructure" }
+fleet-domain = { path = "crates/fleet-domain" }
+fleet-application = { path = "crates/fleet-application" }
+fleet-infrastructure = { path = "crates/fleet-infrastructure" }
 
 # shared third-party crates
 anyhow = "1"

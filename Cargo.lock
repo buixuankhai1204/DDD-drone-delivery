@@ -390,6 +390,57 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "aedcfb3409746eddb02b9e19ebda1c3394f759a152e48ee875a0844d1b955484"
 
 [[package]]
+name = "fleet-api"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "axum",
+ "dotenvy",
+ "fleet-application",
+ "fleet-domain",
+ "fleet-infrastructure",
+ "http-body-util",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tower",
+ "tower-http",
+ "tracing",
+ "tracing-subscriber",
+ "uuid",
+]
+
+[[package]]
+name = "fleet-application"
+version = "0.1.0"
+dependencies = [
+ "fleet-domain",
+ "serde",
+ "thiserror",
+ "uuid",
+]
+
+[[package]]
+name = "fleet-domain"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "serde",
+ "thiserror",
+ "uuid",
+]
+
+[[package]]
+name = "fleet-infrastructure"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "fleet-domain",
+ "tokio",
+ "uuid",
+]
+
+[[package]]
 name = "flume"
 version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
