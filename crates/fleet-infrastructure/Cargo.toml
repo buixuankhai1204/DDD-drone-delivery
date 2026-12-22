@@ -1,0 +1,17 @@
+[package]
+name = "fleet-infrastructure"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+fleet-domain.workspace = true
+
+async-trait.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
+
+[lints]
+workspace = true

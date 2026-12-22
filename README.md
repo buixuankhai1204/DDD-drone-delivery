@@ -138,6 +138,33 @@ layer); **the contracts below are assumptions** – adjust the adapters in
 5xx, 408 and 429 become *unavailability* (HTTP `503` towards our caller).
 Clients use a 2 s connect / 5 s total timeout and do not retry.
 
+### Fleet Management service (this repository)
+
+The Fleet context is implemented here as its own service, with the same
+layering as Shipping: [`fleet-domain`](crates/fleet-domain) (`Drone`
+aggregate: capacity, range, maintenance, single reservation, optimistic
+version), [`fleet-application`](crates/fleet-application) (`FleetService`
+use cases), [`fleet-infrastructure`](crates/fleet-infrastructure) (in-memory
+`DroneRepository`, demo fleet) and [`fleet-api`](crates/fleet-api) (axum).
+It serves exactly the contract above, plus drone management:
+
+| Endpoint | |
+|----------|---|
+| `GET /api/v1/drones/available?payload_grams&latitude&longitude&limit` | free, in-service drones that can carry the parcel and reach the pickup; weakest sufficient drone first, then closest |
+| `PUT` / `DELETE /api/v1/drones/{id}/reservations/{shipment_id}` | reserve / release; both idempotent; `409 drone_already_reserved`, `409 drone_not_in_service`, `404 drone_not_found` |
+| `POST /api/v1/drones` · `GET /api/v1/drones` · `GET /api/v1/drones/{id}` | register / list / read |
+| `POST /api/v1/drones/{id}/maintenance` · `…/service` | ground (only when not reserved) / return to service |
+
+```bash
+SEED_DEMO_DRONES=true cargo run -p fleet-api     # listens on 0.0.0.0:8081 (FLEET_BIND_ADDR)
+EXTERNAL_SERVICES=http FLEET_SERVICE_URL=http://localhost:8081 \
+  FLIGHT_PLANNING_URL=... cargo run -p shipping-api
+```
+
+The repository is **in memory** (state is lost on restart); the demo drones
+use the same ids as Shipping's stub fleet. A PostgreSQL adapter only needs to
+implement `DroneRepository`. `cargo test -p fleet-api` needs no database.
+
 For local development set `EXTERNAL_SERVICES=stub`: an in-process fleet of
 three drones (2 kg / 3 kg / 5 kg payload) and a straight-line route planner.
 

@@ -1,0 +1,36 @@
+[package]
+name = "fleet-api"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "fleet_api"
+path = "src/lib.rs"
+
+[[bin]]
+name = "fleet-api"
+path = "src/main.rs"
+
+[dependencies]
+fleet-domain.workspace = true
+fleet-application.workspace = true
+fleet-infrastructure.workspace = true
+
+anyhow.workspace = true
+axum.workspace = true
+dotenvy.workspace = true
+serde.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+http-body-util.workspace = true
+serde_json.workspace = true
+tower.workspace = true
+
+[lints]
+workspace = true
